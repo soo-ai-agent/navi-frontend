@@ -8,7 +8,7 @@
 
 - 서버는 **무상태(stateless)** 다.  
   사용자 답변을 저장하지 않고, 매 요청에 실려 온 답 전체로 그때그때 계산한다.
-- 답의 원본은 브라우저 sessionStorage(`common/services/recommendationService`)에 있다.  
+- 답의 원본은 브라우저 sessionStorage(`question/services/recommendationService`)에 있다.  
   세션 id, 쿠키, 회원 개념은 없다.
 - 순위 계산에 AI 를 쓰지 않는다.  
   AI 는 공시 원문을 데이터로 번역하는 오프라인 작업에만 쓴다.

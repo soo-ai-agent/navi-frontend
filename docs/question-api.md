@@ -9,7 +9,7 @@
 
 - 서버는 **무상태(stateless)** 다.  
   사용자 답변을 저장하지 않고, 매 요청에 실려 온 답 전체로 그때그때 계산한다.
-- 답의 원본은 브라우저 sessionStorage(`common/services/recommendationService`)에 있다.  
+- 답의 원본은 브라우저 sessionStorage(`question/services/recommendationService`)에 있다.  
   세션 id, 쿠키, 회원 개념은 없다.
 
 ## 한 번의 왕복: 대화의 기본 단위
@@ -215,7 +215,7 @@ sequenceDiagram
 
 위 예시의 요청/응답이 코드에서 갖는 타입이다.
 
-| 방향               | 타입 (프론트 `src/common/types/recommendation.ts`)                       | 서버 대응                                                     |
+| 방향               | 타입 (프론트 `src/question/types/recommendation.ts`)                     | 서버 대응                                                     |
 |--------------------|--------------------------------------------------------------------------|---------------------------------------------------------------|
 | 클라이언트 -> 서버 | `AnswerRequestDTO`: 질문 key -> 답 문자열                                | `app/dto/request/answer.py`: 동적 키를 받는 RootModel         |
 | 서버 -> 클라이언트 | `NextStepResponseDTO`: `QUESTION`(다음 질문) 또는 `DONE`(최종 순위 포함) | `app/dto/response/next_step.py`: `status` 로 갈라지는 두 형태 |
